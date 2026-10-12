@@ -1,7 +1,15 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "D:\\dulieuoc\\Spectra\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dulieuoc\\Spectra\\Spectra\\Controllers\\WarrantiesController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Spectra\\Controllers\\WarrantiesController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\User\\.nuget\\packages\\system.io.packaging\\6.0.0\\buildTransitive\\netcoreapp2.0\\System.IO.Packaging.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,7 +17,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,6 +38,30 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WarrantiesController.cs",
+              "DocumentMoniker": "D:\\dulieuoc\\Spectra\\Spectra\\Controllers\\WarrantiesController.cs",
+              "RelativeDocumentMoniker": "Spectra\\Controllers\\WarrantiesController.cs",
+              "ToolTip": "D:\\dulieuoc\\Spectra\\Spectra\\Controllers\\WarrantiesController.cs",
+              "RelativeToolTip": "Spectra\\Controllers\\WarrantiesController.cs",
+              "ViewState": "AgIAAAcBAAAAAAAAAAAAABoBAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-15T08:03:16.719Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "System.IO.Packaging.targets",
+              "DocumentMoniker": "C:\\Users\\User\\.nuget\\packages\\system.io.packaging\\6.0.0\\buildTransitive\\netcoreapp2.0\\System.IO.Packaging.targets",
+              "ToolTip": "C:\\Users\\User\\.nuget\\packages\\system.io.packaging\\6.0.0\\buildTransitive\\netcoreapp2.0\\System.IO.Packaging.targets",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2025-01-20T02:32:13.919Z",
+              "EditorCaption": ""
             }
           ]
         }

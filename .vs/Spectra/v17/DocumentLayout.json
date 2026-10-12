@@ -1,7 +1,15 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\dulieuoc\\Spectra\\",
+  "WorkspaceRootPath": "D:\\SpectraManager\\Spectra\\",
   "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A7EEE72C-2B45-45F8-B3B4-48D6BD0691CD}|Spectra\\Spectra.csproj|d:\\spectramanager\\spectra\\spectra\\models\\seristock.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7EEE72C-2B45-45F8-B3B4-48D6BD0691CD}|Spectra\\Spectra.csproj|solutionrelative:spectra\\models\\seristock.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7EEE72C-2B45-45F8-B3B4-48D6BD0691CD}|Spectra\\Spectra.csproj|d:\\spectramanager\\spectra\\spectra\\controllers\\warrantiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7EEE72C-2B45-45F8-B3B4-48D6BD0691CD}|Spectra\\Spectra.csproj|solutionrelative:spectra\\controllers\\warrantiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\User\\.nuget\\packages\\system.io.packaging\\6.0.0\\buildTransitive\\netcoreapp2.0\\System.IO.Packaging.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     }
@@ -38,13 +46,38 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "SeriStock.cs",
+              "DocumentMoniker": "D:\\SpectraManager\\Spectra\\Spectra\\Models\\SeriStock.cs",
+              "RelativeDocumentMoniker": "Spectra\\Models\\SeriStock.cs",
+              "ToolTip": "D:\\SpectraManager\\Spectra\\Spectra\\Models\\SeriStock.cs",
+              "RelativeToolTip": "Spectra\\Models\\SeriStock.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-10T02:38:57.407Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "WarrantiesController.cs",
+              "DocumentMoniker": "D:\\SpectraManager\\Spectra\\Spectra\\Controllers\\WarrantiesController.cs",
+              "RelativeDocumentMoniker": "Spectra\\Controllers\\WarrantiesController.cs",
+              "ToolTip": "D:\\SpectraManager\\Spectra\\Spectra\\Controllers\\WarrantiesController.cs",
+              "RelativeToolTip": "Spectra\\Controllers\\WarrantiesController.cs",
+              "ViewState": "AgIAAAcBAAAAAAAAAAAAABoBAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-15T08:03:16.719Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "System.IO.Packaging.targets",
               "DocumentMoniker": "C:\\Users\\User\\.nuget\\packages\\system.io.packaging\\6.0.0\\buildTransitive\\netcoreapp2.0\\System.IO.Packaging.targets",
               "ToolTip": "C:\\Users\\User\\.nuget\\packages\\system.io.packaging\\6.0.0\\buildTransitive\\netcoreapp2.0\\System.IO.Packaging.targets",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
-              "WhenOpened": "2025-01-20T02:32:13.919Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-20T02:32:13.919Z"
             }
           ]
         }

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -8,6 +10,7 @@ using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Spectra.Models;
 using Spectra.Models.Authorize;
 
@@ -20,10 +23,12 @@ namespace Spectra.Controllers
     public class SeriProductController : ControllerBase
     {
         private readonly AppDBContext _context;
+        private readonly IConfiguration _config;
 
-        public SeriProductController(AppDBContext context)
+        public SeriProductController(AppDBContext context, IConfiguration config)
         {
             _context = context;
+            _config = config;
         }
 
         // GET: api/SeriProduct
@@ -398,6 +403,83 @@ namespace Spectra.Controllers
         private bool SeriProductExists(int? id)
         {
             return _context.SeriProducts.Any(e => e.Id == id);
+        }
+
+        [HttpGet]
+        [Route("ReconcileSeri")]
+        [BinaryAuthorize("SeriProduct", ActionType.Xem)]
+        public async Task<IActionResult> ReconcileSeri([FromQuery] DateTime dateFrom, [FromQuery] DateTime dateTo)
+        {
+            try
+            {
+                var from = dateFrom.Date;
+                var toExclusive = dateTo.Date.AddDays(1);
+
+                // 1. Số lượng theo đơn hàng (từ thủ tục ở ABSOFT)
+                var orderQty = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
+
+                using (var conn = new SqlConnection(_config.GetConnectionString("ABSOFT")))
+                using (var cmd = new SqlCommand("VL26_THEO_DOI_CHI_TIET_DON_HANG", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandTimeout = 120;
+                    cmd.Parameters.Add("@dtDateFrom", SqlDbType.DateTime).Value = from;
+                    cmd.Parameters.Add("@dtDateTo", SqlDbType.DateTime).Value = dateTo.Date;
+
+                    await conn.OpenAsync();
+
+                    using (var rd = await cmd.ExecuteReaderAsync())
+                    {
+                        int iName = rd.GetOrdinal("PRODUCT_NAME");
+                        int iQty = rd.GetOrdinal("QUANTITY");
+
+                        while (await rd.ReadAsync())
+                        {
+                            if (rd.IsDBNull(iName)) continue;
+
+                            var name = rd.GetString(iName).Trim();
+                            var qty = rd.IsDBNull(iQty) ? 0 : Convert.ToDecimal(rd.GetValue(iQty));
+
+                            decimal cur;
+                            orderQty[name] = orderQty.TryGetValue(name, out cur) ? cur + qty : qty;
+                        }
+                    }
+                }
+
+                // 2. Số lượng seri theo sản phẩm (database admin)
+                var seriRows = await _context.SeriProducts
+                    .AsNoTracking()
+                    .Where(s => s.CreatedDate >= from && s.CreatedDate < toExclusive)
+                    .Join(_context.Products, s => s.ProductId, p => p.Id, (s, p) => p.Name)
+                    .GroupBy(n => n)
+                    .Select(g => new { Name = g.Key, Count = g.Count() })
+                    .ToListAsync();
+
+                var seriQty = seriRows.ToDictionary(x => x.Name.Trim(), x => x.Count, StringComparer.OrdinalIgnoreCase);
+
+                // 3. Ghép hai phía
+                var result = orderQty.Keys.Union(seriQty.Keys, StringComparer.OrdinalIgnoreCase)
+                    .Select(name =>
+                    {
+                        orderQty.TryGetValue(name, out var o);
+                        seriQty.TryGetValue(name, out var s);
+                        return new
+                        {
+                            ProductName = name,
+                            OrderQuantity = o,
+                            SeriQuantity = s,
+                            Difference = o - s
+                        };
+                    })
+                    .OrderByDescending(x => Math.Abs(x.Difference))
+                    .ToList();
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Lỗi đối chiếu seri.", error = ex.Message });
+            }
         }
     }
 }

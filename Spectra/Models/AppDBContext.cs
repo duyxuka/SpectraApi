@@ -253,6 +253,10 @@ namespace Spectra.Models
             {
                 entity.Property(e => e.Id).ValueGeneratedOnAdd();
             });
+            modelBuilder.Entity<SeriStock>(entity =>
+            {
+                entity.Property(e => e.Id).ValueGeneratedOnAdd();
+            });
 
 
             // Set Unique Constraint
@@ -264,6 +268,7 @@ namespace Spectra.Models
             modelBuilder.Entity<Category>().HasIndex(category => category.Code).IsUnique();
             modelBuilder.Entity<PaymentInformationModel>().HasIndex(pay => pay.PaymentCode).IsUnique();
             modelBuilder.Entity<Order>().HasIndex(pay => pay.Code).IsUnique();
+            modelBuilder.Entity<SeriStock>().HasIndex(x => x.ProductSeri).IsUnique();
 
         }
 
@@ -326,5 +331,7 @@ namespace Spectra.Models
         public DbSet<UserRoleAdmin> UserRoleAdmins { get; set; }
         public DbSet<UserRoleCustomer> UserRoleCustomers { get; set; }
         public DbSet<Modules> Modules { get; set; }
+        public DbSet<SeriStock> SeriStocks { get; set; }
+
     }
 }

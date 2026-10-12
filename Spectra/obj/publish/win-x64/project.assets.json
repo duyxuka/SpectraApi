@@ -18311,11 +18311,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\dulieuoc\\Spectra\\Spectra\\Spectra.csproj",
+      "projectUniqueName": "D:\\SpectraManager\\Spectra\\Spectra\\Spectra.csproj",
       "projectName": "Spectra",
-      "projectPath": "D:\\dulieuoc\\Spectra\\Spectra\\Spectra.csproj",
+      "projectPath": "D:\\SpectraManager\\Spectra\\Spectra\\Spectra.csproj",
       "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-      "outputPath": "D:\\dulieuoc\\Spectra\\Spectra\\obj\\publish\\win-x64\\",
+      "outputPath": "D:\\SpectraManager\\Spectra\\Spectra\\obj\\publish\\win-x64\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",

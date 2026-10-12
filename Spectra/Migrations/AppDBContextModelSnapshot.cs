@@ -1268,6 +1268,33 @@ namespace Spectra.Migrations
                     b.ToTable("Spectra_SeriProduct");
                 });
 
+            modelBuilder.Entity("Spectra.Models.SeriStock", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("BatchNote");
+
+                    b.Property<DateTime>("CreatedDate");
+
+                    b.Property<DateTime>("ImportDate");
+
+                    b.Property<int>("ProductId");
+
+                    b.Property<string>("ProductSeri")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("ProductSeri")
+                        .IsUnique();
+
+                    b.ToTable("Spectra_SeriStock");
+                });
+
             modelBuilder.Entity("Spectra.Models.Service", b =>
                 {
                     b.Property<int?>("Id")
@@ -1837,6 +1864,14 @@ namespace Spectra.Migrations
                     b.HasOne("Spectra.Models.Product", "Product")
                         .WithMany("SeriProducts")
                         .HasForeignKey("ProductId");
+                });
+
+            modelBuilder.Entity("Spectra.Models.SeriStock", b =>
+                {
+                    b.HasOne("Spectra.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 
             modelBuilder.Entity("Spectra.Models.ServiceDetail", b =>

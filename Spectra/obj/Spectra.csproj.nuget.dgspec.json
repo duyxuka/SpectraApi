@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\dulieuoc\\Spectra\\Spectra\\Spectra.csproj": {}
+    "D:\\SpectraManager\\Spectra\\Spectra\\Spectra.csproj": {}
   },
   "projects": {
-    "D:\\dulieuoc\\Spectra\\Spectra\\Spectra.csproj": {
+    "D:\\SpectraManager\\Spectra\\Spectra\\Spectra.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\dulieuoc\\Spectra\\Spectra\\Spectra.csproj",
+        "projectUniqueName": "D:\\SpectraManager\\Spectra\\Spectra\\Spectra.csproj",
         "projectName": "Spectra",
-        "projectPath": "D:\\dulieuoc\\Spectra\\Spectra\\Spectra.csproj",
+        "projectPath": "D:\\SpectraManager\\Spectra\\Spectra\\Spectra.csproj",
         "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "D:\\dulieuoc\\Spectra\\Spectra\\obj\\",
+        "outputPath": "D:\\SpectraManager\\Spectra\\Spectra\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
