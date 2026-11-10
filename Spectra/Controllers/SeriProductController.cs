@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
@@ -432,10 +433,16 @@ namespace Spectra.Controllers
                     {
                         int iName = rd.GetOrdinal("PRODUCT_NAME");
                         int iQty = rd.GetOrdinal("QUANTITY");
+                        int iStatus = rd.GetOrdinal("TRANGTHAIXUATKHO");
 
                         while (await rd.ReadAsync())
                         {
                             if (rd.IsDBNull(iName)) continue;
+
+                            // Chỉ lấy đơn có trạng thái "Chính thức"
+                            if (rd.IsDBNull(iStatus)) continue;
+                            var status = rd.GetString(iStatus).Trim().Normalize(NormalizationForm.FormC);
+                            if (!string.Equals(status, "Chính thức", StringComparison.OrdinalIgnoreCase)) continue;
 
                             var name = rd.GetString(iName).Trim();
                             var qty = rd.IsDBNull(iQty) ? 0 : Convert.ToDecimal(rd.GetValue(iQty));
@@ -455,7 +462,13 @@ namespace Spectra.Controllers
                     .Select(g => new { Name = g.Key, Count = g.Count() })
                     .ToListAsync();
 
-                var seriQty = seriRows.ToDictionary(x => x.Name.Trim(), x => x.Count, StringComparer.OrdinalIgnoreCase);
+                var seriQty = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                foreach (var x in seriRows)
+                {
+                    if (string.IsNullOrWhiteSpace(x.Name)) continue;
+                    var key = x.Name.Trim();
+                    seriQty[key] = seriQty.TryGetValue(key, out var c) ? c + x.Count : x.Count;
+                }
 
                 // 3. Ghép hai phía
                 var result = orderQty.Keys.Union(seriQty.Keys, StringComparer.OrdinalIgnoreCase)

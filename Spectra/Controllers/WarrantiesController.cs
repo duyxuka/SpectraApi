@@ -280,7 +280,7 @@ namespace Spectra.Controllers
                 {
                     var senderEmail = new MailAddress("info@vietlife.com.vn", "Spectra Việt Nam");
                     var receiverEmail = new MailAddress(warranty.Email, "Receiver");
-                    var password = "Welc0me!!!";
+                    var password = "Welc0me@VietLife2026!";
                     var subject = "BẢO HÀNH SẢN PHẨM SPECTRA - "+ warranty.ProductName;
                     string body = "<div style='font-family: unset; font-size: 15px;'>"
                         + "<p style='text-align: center;'><img style='margin-left: 45px;' src='https://spectra.vn/assets/images/logo/logo_black_1x.png'></p>"
@@ -414,7 +414,7 @@ namespace Spectra.Controllers
                 {
                     var senderEmail = new MailAddress("info@vietlife.com.vn", "Spectra Việt Nam");
                     var receiverEmail = new MailAddress(warranty.Email, "Receiver");
-                    var password = "Welc0me!!!";
+                    var password = "Welc0me@VietLife2026!";
                     var subject = "Email XÁC NHẬN BẢO HÀNH SẢN PHẨM SPECTRA - " + warranty.ProductName;
                     string body = "<div style='font-family: unset; font-size: 15px;'>"
                         + "<p style='text-align: center;'><img style='margin-left: 45px;' src='https://spectra.vn/assets/images/logo/logo_black_1x.png'></p>"

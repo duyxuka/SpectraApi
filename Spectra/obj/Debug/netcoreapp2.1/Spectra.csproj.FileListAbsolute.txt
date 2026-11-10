@@ -50,7 +50,6 @@ D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Spectra.RazorCoreGener
 D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Spectra.RazorTargetAssemblyInfo.cache
 D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Spectra.RazorTargetAssemblyInfo.cs
 D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Spectra.Views.pdb
-D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Spectra.csprojAssemblyReference.cache
 D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Razor\Views\Home\About.g.cshtml.cs
 D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Razor\Views\Home\Contact.g.cshtml.cs
 D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Razor\Views\Home\Index.g.cshtml.cs
