@@ -61,3 +61,4 @@ D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Razor\Views\Shared\_Va
 D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Razor\Views\_ViewImports.g.cshtml.cs
 D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Razor\Views\_ViewStart.g.cshtml.cs
 D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Spectra.csproj.CopyComplete
+D:\SpectraManager\Spectra\Spectra\obj\Debug\netcoreapp2.1\Spectra.csprojAssemblyReference.cache
